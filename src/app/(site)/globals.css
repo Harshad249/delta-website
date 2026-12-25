@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  /* Blue */
+  --color-brand: #1b3a6b;
+  --color-brand-dark: #0f2447;
+  --color-brand-deep: #0a1a35;
+  --color-brand-50: #eef2f8;
+  --color-brand-100: #dbe3f0;
+  /* Burgundy */
+  --color-accent: #7b1e3a;
+  --color-accent-dark: #5e1229;
+  --color-accent-light: #a8486a;
+  --color-accent-50: #f7eef1;
+  /* Neutrals */
+  --color-ink: #1c2433;
+  --color-muted: #566074;
+  --color-line: #e3e7ee;
+
+  --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--color-ink);
+  background: #fff;
+}
+
+/* Client logo marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 50s linear infinite;
+}
+.marquee:hover .animate-marquee,
+.marquee:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Slow zoom on the active hero slide */
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+.animate-kenburns {
+  animation: kenburns 9s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee, .animate-kenburns { animation: none; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
